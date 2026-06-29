@@ -9,8 +9,8 @@ const ThreeBackground = () => {
 
     // 1. Configuración de Escena y Cámara
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#050505');
-    scene.fog = new THREE.Fog('#050505', 10, 80);
+    scene.background = new THREE.Color('#060713');
+    scene.fog = new THREE.Fog('#060713', 15, 90);
 
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 40;
@@ -22,29 +22,53 @@ const ThreeBackground = () => {
     mountRef.current.appendChild(renderer.domElement);
 
     // 3. Luces Dinámicas
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
 
-    const light1 = new THREE.DirectionalLight(0xffffff, 1);
+    const light1 = new THREE.DirectionalLight(0xa855f7, 1.5); // Luz violeta
     light1.position.set(1, 1, 1);
     scene.add(light1);
 
-    const light2 = new THREE.PointLight(0xffffff, 0.8);
+    const light2 = new THREE.PointLight(0x06b6d4, 1.2, 100); // Luz cyan
     light2.position.set(-20, 20, 10);
     scene.add(light2);
 
-    // 4. Geometrías y Materiales (Gris plata y Wireframe brillante)
+    const light3 = new THREE.PointLight(0xec4899, 1, 50); // Luz rosa
+    light3.position.set(20, -20, 5);
+    scene.add(light3);
+
+    // 4. Geometrías y Materiales (Estilo Neon Glassmorphism)
     const geometries = [
       new THREE.IcosahedronGeometry(1.2, 0),
       new THREE.OctahedronGeometry(1.2, 0),
-      new THREE.TorusGeometry(0.8, 0.2, 16, 32),
+      new THREE.TorusGeometry(0.8, 0.25, 16, 32),
       new THREE.TetrahedronGeometry(1.2, 0),
     ];
 
     const materials = [
-      new THREE.MeshStandardMaterial({ color: 0x888888, roughness: 0.1, metalness: 0.8 }), // Metálico claro
-      new THREE.MeshStandardMaterial({ color: 0x444444, roughness: 0.3, metalness: 0.5, wireframe: true }), // Wireframe
-      new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0, metalness: 1 }), // Espejado oscuro
+      // Violeta metálico
+      new THREE.MeshStandardMaterial({ 
+        color: 0x6366f1, 
+        roughness: 0.15, 
+        metalness: 0.9 
+      }),
+      // Wireframe violeta brillante
+      new THREE.MeshBasicMaterial({ 
+        color: 0xa855f7, 
+        wireframe: true, 
+        transparent: true, 
+        opacity: 0.3 
+      }),
+      // Cyan cristalino
+      new THREE.MeshPhysicalMaterial({ 
+        color: 0x06b6d4, 
+        roughness: 0.1, 
+        metalness: 0.1, 
+        transparent: true, 
+        opacity: 0.5,
+        transmission: 0.6,
+        thickness: 0.5
+      }),
     ];
 
     const particles: THREE.Mesh[] = [];

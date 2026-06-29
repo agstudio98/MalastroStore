@@ -65,114 +65,43 @@ export function Sales() {
   return (
     <section className="section fade-in">
       <div className="container">
-        <div style={{ marginBottom: '2.5rem' }}>
-          <span className="tag" style={{ borderColor: 'var(--border-bright)', color: 'var(--text-light)' }}>
-            Promociones
-          </span>
-          <h2 style={{ marginTop: '0.75rem', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
-            Ofertas de la Semana
-          </h2>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>
-            Precios reales · Aprovechá antes que se agoten
-          </p>
+        <div className="section-header" style={{ textAlign: 'left', margin: '0 0 3rem 0', maxWidth: '100%' }}>
+          <span className="tag tag-cyan">Promociones</span>
+          <h2 style={{ marginTop: '0.75rem' }}>Ofertas de la Semana</h2>
+          <p>Precios reales y transparentes. ¡Aprovechá antes de que se agoten!</p>
         </div>
 
         <div className="product-grid">
           {sales.map((sale, index) => (
-            <div
-              key={index}
-              className="card product-card fade-in"
-              style={{ animationDelay: `${index * 0.07}s`, padding: '0', overflow: 'hidden' }}
-            >
-              {/* Imagen */}
-              <div style={{
-                height: '180px',
-                overflow: 'hidden',
-                borderRadius: '14px 14px 0 0',
-                position: 'relative',
-              }}>
+            <div key={index} className="product-card-modern">
+              <div className="image-wrapper">
                 <img
                   src={sale.img}
                   alt={sale.name}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    display: 'block',
-                    transition: 'transform 0.4s ease',
-                  }}
-                  onMouseOver={e => (e.currentTarget.style.transform = 'scale(1.06)')}
-                  onMouseOut={e => (e.currentTarget.style.transform = 'scale(1)')}
+                  className="product-image"
                 />
-
-                {/* Badge categoría */}
-                <span
-                  className="tag"
-                  style={{
-                    position: 'absolute',
-                    top: '10px',
-                    left: '10px',
-                    background: 'rgba(10,10,10,0.75)',
-                    backdropFilter: 'blur(6px)',
-                  }}
-                >
+                <span className="category-tag">
                   {sale.badge}
                 </span>
-
-                {/* Badge descuento */}
-                <span style={{
-                  position: 'absolute',
-                  top: '10px',
-                  right: '10px',
-                  background: 'var(--secondary)',
-                  border: '1px solid var(--border-bright)',
-                  color: 'var(--text)',
-                  padding: '0.25rem 0.6rem',
-                  borderRadius: '100px',
-                  fontSize: '0.7rem',
-                  fontFamily: 'var(--mono)',
-                  fontWeight: '700',
-                  letterSpacing: '0.04em',
-                }}>
+                <span className="discount-tag">
                   {sale.discount}
                 </span>
               </div>
 
-              {/* Info */}
-              <div style={{ padding: '1.25rem' }}>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
-                  {sale.brand}
-                </p>
-                <h3 style={{ fontSize: '1rem', margin: '0 0 0.25rem', color: 'var(--text)', textTransform: 'none', letterSpacing: 'normal' }}>
-                  {sale.name}
-                </h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginBottom: '1rem' }}>
-                  {sale.desc}
-                </p>
-
-                {/* Precios */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-                  <span style={{
-                    fontFamily: 'var(--mono)',
-                    fontSize: '0.85rem',
-                    color: 'var(--text-muted)',
-                    textDecoration: 'line-through',
-                  }}>
-                    {sale.originalPrice}
-                  </span>
-                  <span style={{
-                    fontFamily: 'var(--mono)',
-                    fontSize: '1.2rem',
-                    color: 'var(--text)',
-                    fontWeight: '700',
-                  }}>
-                    {sale.salePrice}
-                  </span>
+              <div className="card-body">
+                <span className="product-brand">{sale.brand}</span>
+                <h3 className="product-name">{sale.name}</h3>
+                <p className="product-desc">{sale.desc}</p>
+                
+                <div className="card-footer">
+                  <div className="price-container">
+                    <span className="original-price">{sale.originalPrice}</span>
+                    <span className="price" style={{ color: '#ec4899' }}>{sale.salePrice}</span>
+                  </div>
+                  <button className="btn btn-primary" style={{ padding: '0.5rem 1.2rem', fontSize: '0.8rem' }}>
+                    Aprovechar
+                  </button>
                 </div>
-
-                <button className="btn" style={{ width: '100%', justifyContent: 'center' }}>
-                  Aprovechar
-                </button>
               </div>
             </div>
           ))}

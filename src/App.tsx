@@ -16,7 +16,7 @@ function App() {
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <Home />;
+        return <Home onPageChange={setCurrentPage} />;
       case 'catalog':
         return (
           <CatalogSection filter={catalogFilter} onFilter={setCatalogFilter} />
@@ -26,7 +26,7 @@ function App() {
       case 'support':
         return <div className="section" style={{textAlign: 'center'}}>💬 Chatbot de soporte activo en la esquina inferior derecha.</div>;
       default:
-        return <Home />;
+        return <Home onPageChange={setCurrentPage} />;
     }
   };
 
@@ -37,7 +37,7 @@ function App() {
       <main className="container">
         {renderPage()}
       </main>
-      <Footer />
+      <Footer onPageChange={setCurrentPage} />
       <Chatbot />
     </div>
   );

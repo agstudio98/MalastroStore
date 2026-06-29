@@ -6,10 +6,14 @@ import { Offerts } from './home/offerts';
 import { Sales } from './home/sales';
 import { Pays } from './home/pays';
 
-export function Home() {
+interface HomeProps {
+  onPageChange: (page: string) => void;
+}
+
+export function Home({ onPageChange }: HomeProps) {
   return (
     <>
-      <Main />
+      <Main onPageChange={onPageChange} />
   <Destacados />
       <About />
       <Timeline />

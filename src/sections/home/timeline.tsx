@@ -7,15 +7,21 @@ export function Timeline() {
   return (
     <section className="section fade-in">
       <div className="container">
-        <h2>Cronología</h2>
-        <div className="timeline">
+        <div className="section-header">
+          <span className="tag">Nuestra Historia</span>
+          <h2>Trayectoria</h2>
+          <p>Cómo fuimos creciendo para ofrecerte el mejor servicio.</p>
+        </div>
+        
+        <div className="timeline-container">
+          <div className="timeline-line"></div>
           {events.map((event, index) => (
-            <div key={index} className="timeline-item">
-              <div className="timeline-dot"></div>
-              <div className="card">
-                <h3>{event.year}</h3>
-                <h4>{event.title}</h4>
-                <p>{event.desc}</p>
+            <div key={index} className="timeline-row">
+              <div className="timeline-node"></div>
+              <div className="timeline-card glass-card">
+                <span className="timeline-year">{event.year}</span>
+                <h3 className="timeline-title">{event.title}</h3>
+                <p className="timeline-desc">{event.desc}</p>
               </div>
             </div>
           ))}

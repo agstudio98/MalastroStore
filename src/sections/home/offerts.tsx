@@ -53,78 +53,36 @@ export function Offerts() {
   return (
     <section className="section fade-in">
       <div className="container">
-        <div style={{ marginBottom: '2.5rem' }}>
-          <span className="tag">Catálogos</span>
-          <h2 style={{ marginTop: '0.75rem', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)' }}>
-            Productos Destacados
-          </h2>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>
-            Primeras marcas al mejor precio del barrio
-          </p>
+        <div className="section-header" style={{ textAlign: 'left', margin: '0 0 3rem 0', maxWidth: '100%' }}>
+          <span className="tag">Selección Especial</span>
+          <h2 style={{ marginTop: '0.75rem' }}>Productos Destacados</h2>
+          <p>Primeras marcas al mejor precio del barrio, siempre disponibles.</p>
         </div>
 
         <div className="product-grid">
           {offers.map((offer, index) => (
-            <div
-              key={index}
-              className="card product-card fade-in"
-              style={{ animationDelay: `${index * 0.07}s`, padding: '0', overflow: 'hidden' }}
-            >
-              {/* Imagen */}
-              <div style={{
-                height: '180px',
-                overflow: 'hidden',
-                borderRadius: '14px 14px 0 0',
-                position: 'relative',
-              }}>
+            <div key={index} className="product-card-modern">
+              <div className="image-wrapper">
                 <img
                   src={offer.img}
                   alt={offer.name}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    display: 'block',
-                    transition: 'transform 0.4s ease',
-                  }}
-                  onMouseOver={e => (e.currentTarget.style.transform = 'scale(1.06)')}
-                  onMouseOut={e => (e.currentTarget.style.transform = 'scale(1)')}
+                  className="product-image"
                 />
-                <span
-                  className="tag"
-                  style={{
-                    position: 'absolute',
-                    top: '10px',
-                    left: '10px',
-                    background: 'rgba(10,10,10,0.75)',
-                    backdropFilter: 'blur(6px)',
-                  }}
-                >
+                <span className="category-tag">
                   {offer.badge}
                 </span>
               </div>
 
-              {/* Info */}
-              <div style={{ padding: '1.25rem' }}>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
-                  {offer.brand}
-                </p>
-                <h3 style={{ fontSize: '1rem', margin: '0 0 0.25rem', color: 'var(--text)', textTransform: 'none', letterSpacing: 'normal' }}>
-                  {offer.name}
-                </h3>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1rem' }}>
-                  {offer.desc}
-                </p>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{
-                    fontFamily: 'var(--mono)',
-                    fontSize: '1.15rem',
-                    color: 'var(--text)',
-                    fontWeight: '600',
-                  }}>
-                    {offer.price}
-                  </span>
-                  <button className="btn btn-ghost" style={{ padding: '0.45rem 0.9rem', fontSize: '0.78rem' }}>
+              <div className="card-body">
+                <span className="product-brand">{offer.brand}</span>
+                <h3 className="product-name">{offer.name}</h3>
+                <p className="product-desc">{offer.desc}</p>
+                
+                <div className="card-footer">
+                  <div className="price-container">
+                    <span className="price">{offer.price}</span>
+                  </div>
+                  <button className="btn btn-ghost" style={{ padding: '0.5rem 1.2rem', fontSize: '0.8rem' }}>
                     Ver más
                   </button>
                 </div>
